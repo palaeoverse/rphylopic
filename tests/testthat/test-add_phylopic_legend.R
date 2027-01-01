@@ -2,8 +2,17 @@ test_that("add_phylopic_legend works", {
   skip_if_offline(host = phost())
   try(dev.off(), silent = TRUE) # clean up any stray plots
 
-  # Get UUIDs
-  uuids <- get_uuid(name = "Canis lupus", n = 2)
+  # UUIDs looked up by name work (no snapshot, as search results can change)
+  expect_no_error({
+    uuids <- get_uuid(name = "Canis lupus", n = 2)
+    plot(0:10, 0:10, type = "n", main = "Wolves")
+    add_phylopic_legend(uuid = uuids,
+                        x = "bottomright", legend = c("Wolf 1", "Wolf 2"))
+  })
+
+  # Fixed UUIDs to keep the snapshots stable
+  uuids <- c("11658f8c-e0c2-4612-85ef-bdc44acdae0b",
+             "171a1fd1-797b-404c-b942-604cc2c508af")
 
   # PhyloPic base R legend
   expect_doppelganger("PhyloPic base legend", function() {
