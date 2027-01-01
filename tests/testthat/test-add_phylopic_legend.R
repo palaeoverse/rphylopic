@@ -75,3 +75,16 @@ test_that("add_phylopic_legend works with img and name", {
                                    x = "topleft", legend = "Wolf"),
                "Only one of")
 })
+
+test_that("add_phylopic_legend works with one entry and no height", {
+  skip_if_offline(host = phost())
+  try(dev.off(), silent = TRUE) # clean up any stray plots
+  plot(0:10, 0:10, type = "n", main = "Wolves")
+
+  uuid <- "11658f8c-e0c2-4612-85ef-bdc44acdae0b"
+  expect_length(add_phylopic_legend(uuid = uuid, x = "bottomright",
+                                    legend = "Wolf"), 1)
+  expect_length(add_phylopic_legend(img = get_phylopic(uuid = uuid),
+                                    x = "topright", legend = "Wolf",
+                                    horiz = TRUE), 1)
+})

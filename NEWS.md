@@ -1,6 +1,7 @@
 # rphylopic (development version)
 
 * Fixed a bug in `add_phylopic_legend()` where the `img` and `name` arguments were ignored
+* Fixed a bug in `add_phylopic_legend()` where legends with a single entry failed or had no silhouette if `height` was not specified
 
 # rphylopic 1.7.0
 

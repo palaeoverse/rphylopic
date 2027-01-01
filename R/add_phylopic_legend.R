@@ -74,7 +74,16 @@ add_phylopic_legend <- function(x, y = NULL, legend,
   size <- args[["pt.cex"]]
   if (!is.null(size)) height <- size
   # Set default height if required
-  if (is.null(height)) height <- (abs(diff(leg_pos$text$y)) * 0.5)
+  if (is.null(height)) {
+    text_y <- leg_pos$text$y
+    # A single entry has no spacing, so use that of a two-entry legend
+    if (length(text_y) == 1) {
+      args$legend <- rep(args$legend, 2)
+      args[c("horiz", "ncol", "plot")] <- list(FALSE, 1, FALSE)
+      text_y <- do.call(what = graphics::legend, args = args)$text$y
+    }
+    height <- abs(diff(text_y)) * 0.5
+  }
   # Extract positions
   # Adjust x position slightly to account for width
   x <- (leg_pos$text$x + leg_pos$rect$left) / 2
