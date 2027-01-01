@@ -1,5 +1,9 @@
 # rphylopic (development version)
 
+* Fixed a bug in `add_phylopic_legend()` where the `img` and `name` arguments were ignored
+* Fixed a bug in `add_phylopic_legend()` where legends with a single entry failed or had no silhouette if `height` was not specified
+* Fixed the size and position of silhouettes in `add_phylopic_legend()` for legends with multiple columns (i.e., `horiz = TRUE` or `ncol` > 1)
+
 # rphylopic 1.7.0
 
 * PhyloPic API responses and parsed images are now cached in a temporary in-memory R environment to speed up repeated calls (#123)

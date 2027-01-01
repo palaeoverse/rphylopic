@@ -73,14 +73,33 @@ add_phylopic_legend <- function(x, y = NULL, legend,
   # size values
   size <- args[["pt.cex"]]
   if (!is.null(size)) height <- size
-  # Set default height if required
-  if (is.null(height)) height <- (abs(diff(leg_pos$text$y)) * 0.5)
   # Extract positions
+  text_x <- leg_pos$text$x
+  text_y <- unique(leg_pos$text$y)
+  first_x <- text_x[1]
+  left <- leg_pos$rect$left
+  multi_col <- length(unique(text_x)) > 1
+  # Use an untitled single-column layout when spacing can't be taken directly
+  if (multi_col || length(text_y) == 1) {
+    args$legend <- rep(args$legend, 2)
+    args[c("horiz", "ncol", "plot")] <- list(FALSE, 1, FALSE)
+    args[c("title", "text.width")] <- list(NULL)
+    col_pos <- do.call(what = graphics::legend, args = args)
+    if (length(text_y) == 1) text_y <- unique(col_pos$text$y)
+    if (multi_col) {
+      first_x <- col_pos$text$x[1]
+      left <- col_pos$rect$left
+    }
+  }
+  # Set default height if required
+  if (is.null(height)) height <- abs(diff(text_y[1:2])) * 0.5
   # Adjust x position slightly to account for width
-  x <- (leg_pos$text$x + leg_pos$rect$left) / 2
+  x <- text_x - (first_x - left) / 2
   y <- leg_pos$text$y
   # Plot
-  add_phylopic_base(uuid = uuid,
+  add_phylopic_base(img = img,
+                    name = name,
+                    uuid = uuid,
                     x = x,
                     y = y,
                     color = color,
