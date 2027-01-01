@@ -80,7 +80,9 @@ add_phylopic_legend <- function(x, y = NULL, legend,
   x <- (leg_pos$text$x + leg_pos$rect$left) / 2
   y <- leg_pos$text$y
   # Plot
-  add_phylopic_base(uuid = uuid,
+  add_phylopic_base(img = img,
+                    name = name,
+                    uuid = uuid,
                     x = x,
                     y = y,
                     color = color,

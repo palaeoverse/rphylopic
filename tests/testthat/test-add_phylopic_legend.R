@@ -52,3 +52,26 @@ test_that("add_phylopic_legend works", {
                         ysize = 2)
   })
 })
+
+test_that("add_phylopic_legend works with img and name", {
+  skip_if_offline(host = phost())
+  try(dev.off(), silent = TRUE) # clean up any stray plots
+  plot(0:10, 0:10, type = "n", main = "Wolves")
+
+  img <- get_phylopic(uuid = "11658f8c-e0c2-4612-85ef-bdc44acdae0b")
+  # Check that both silhouettes are drawn
+  expect_length(add_phylopic_legend(img = list(img, img), x = "bottomright",
+                                    legend = c("Wolf 1", "Wolf 2")), 2)
+  expect_warning(
+    res <- add_phylopic_legend(name = c("Canis lupus", "Canis latrans"),
+                               x = "bottomleft",
+                               legend = c("Wolf", "Coyote")),
+    "You've used the `name` argument"
+  )
+  expect_length(res, 2)
+
+  # Only one image source is allowed
+  expect_error(add_phylopic_legend(img = img, name = "Canis lupus",
+                                   x = "topleft", legend = "Wolf"),
+               "Only one of")
+})
